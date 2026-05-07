@@ -3,6 +3,7 @@
     $argsprensa = array(
         'post_type' 		=> 'post',
         'posts_per_page'	=> 4,
+        'category_name'     => 'prensa',
         'meta_query' 		=> array('key' => '_thumbnail_id')
     );
     

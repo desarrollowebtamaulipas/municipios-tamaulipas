@@ -1,3 +1,8 @@
+= 1.0.6.1 =
+Fecha: 7 de mayo de 2026
+
+* [Fix] Filtro solo de categoria de Prensa en Home y Sidebar
+
 = 1.0.6 =
 Fecha: 28 de Abril de 2026
 
