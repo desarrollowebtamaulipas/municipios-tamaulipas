@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html <?php language_attributes(); ?>>
 <head>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?php bloginfo('name'); ?></title>
 	<meta name="facebook-domain-verification" content="t2ugbtw2pbl8y0nt6gnkcmhxywzli9" />
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-	<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
-	<link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/assets/css/estilos.css" type="text/css">
+	<?php // Librerías y fuentes dentro del tema, con versión fija (assets/vendor y assets/fonts). Font Awesome lo carga el plugin Font Awesome. ?>
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'vendor/bootstrap-5.3.8/bootstrap.min.css' ); ?>">
+	<link rel="preload" href="<?php echo municipios_asset( 'fonts/encode-sans-latin.woff2', false ); ?>" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="<?php echo municipios_asset( 'fonts/open-sans-latin.woff2', false ); ?>" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'fonts/fuentes.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'vendor/swiper-11.2.10/swiper-bundle.min.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'vendor/fancybox-5.0.36/fancybox.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'css/estilos.css' ); ?>" type="text/css">
 	
 	<?php wp_head(); ?>
 	

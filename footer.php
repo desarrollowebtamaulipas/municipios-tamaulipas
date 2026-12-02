@@ -103,13 +103,13 @@
 </footer>
 <!--/footer-->
 	
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery.counterup@2.1.0/jquery.counterup.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/waypoints@4.0.1/lib/jquery.waypoints.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sticksy/dist/sticksy.min.js"></script>
-<script src="<?php bloginfo('template_directory'); ?>/assets/js/funciones.js"></script>
+<?php // jQuery es el de WordPress (se carga en el <head>, ver functions.php). Las librerías van dentro del tema con versión fija. ?>
+<script src="<?php echo municipios_asset( 'vendor/bootstrap-5.3.8/bootstrap.bundle.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/counterup-2.1.0/jquery.counterup.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/waypoints-4.0.1/jquery.waypoints.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/swiper-11.2.10/swiper-bundle.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/fancybox-5.0.36/fancybox.umd.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/sticksy-0.2.0/sticksy.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'js/funciones.js' ); ?>"></script>
 
 <?php wp_footer(); ?>

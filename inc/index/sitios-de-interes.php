@@ -40,10 +40,10 @@
 				<div class="swiper-slide">
 					
 					<?php if (!$href) { ?>
-						<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
+						<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid"<?php echo municipios_img_attrs( get_the_ID(), '(min-width: 992px) 17vw, (min-width: 480px) 25vw, 50vw' ); ?>>
 					<?php } else { ?> 
 						<a href="<?php echo esc_url( $href ); ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-block" <?php if(!$fancy) {} else { echo $fancy; } ?>>
-							<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
+							<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid"<?php echo municipios_img_attrs( get_the_ID(), '(min-width: 992px) 17vw, (min-width: 480px) 25vw, 50vw' ); ?>>
 						</a>
 					<?php } ?>
 				

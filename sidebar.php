@@ -26,7 +26,7 @@
 								$link = get_sub_field('link');
 							?>
 							
-							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
+							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img loading="lazy" decoding="async" src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 							
 							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 					
@@ -49,7 +49,7 @@
 								$link = get_sub_field('link');
 							?>
 							
-							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
+							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img loading="lazy" decoding="async" src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 							
 							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 					
@@ -72,7 +72,7 @@
 								$link = get_sub_field('link');
 							?>
 							
-							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
+							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img loading="lazy" decoding="async" src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 							
 							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 					
@@ -95,7 +95,7 @@
 								$link = get_sub_field('link');
 							?>
 							
-							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
+							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img loading="lazy" decoding="async" src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 							
 							<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 					
@@ -138,7 +138,7 @@
 		
 			<div class="item-boletin">
 				<div class="card">
-					<a href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'thumbnail', array( 'alt' => get_the_title(), 'class' => 'img-boletin' ) ); ?></a>
+					<a href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'thumbnail', array( 'alt' => get_the_title(), 'class' => 'img-boletin', 'loading' => 'lazy' ) ); ?></a>
 					<div class="card-body p-0">
 						<h5 class="card-date"><?php echo get_the_date(); ?></h5>
 						<a href="<?php the_permalink(); ?>"><h4 class="card-title"><?php the_title(); ?></h4></a>

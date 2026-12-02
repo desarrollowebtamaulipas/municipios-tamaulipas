@@ -257,4 +257,69 @@
 		return wp_kses( (string) $html, $permitido );
 	}
 
+// ── Carga de archivos (1.0.8) ────────────────────────────────────────────────
+
+// Dirección de un archivo de assets/ con la versión del tema, para que el navegador tome el nuevo al actualizar.
+	function municipios_asset( $ruta, $version = true ) {
+		$url = get_template_directory_uri() . '/assets/' . $ruta;
+		if ( $version ) $url = add_query_arg( 'ver', wp_get_theme( get_template() )->get( 'Version' ), $url );
+		return esc_url( $url );
+	}
+
+// El título de cada página lo pone WordPress (y Yoast SEO), en lugar de repetir el nombre del sitio en todas.
+	add_theme_support( 'title-tag' );
+
+	add_action( 'wp_enqueue_scripts', function () {
+		// jQuery: el de WordPress, en el <head>. Antes el tema cargaba además jQuery 1.11.3 (2015) desde un CDN.
+		wp_enqueue_script( 'jquery' );
+
+		// Contact Form 7 y el captcha de Cloudflare (Turnstile) sólo en las páginas que tienen un formulario.
+		$post = get_post();
+		$con_formulario = is_singular() && $post && has_shortcode( $post->post_content, 'contact-form-7' );
+		if ( ! $con_formulario ) {
+			wp_dequeue_script( 'contact-form-7' );
+			wp_dequeue_script( 'swv' );
+			wp_dequeue_style( 'contact-form-7' );
+			wp_dequeue_script( 'cloudflare-turnstile' );
+			wp_dequeue_script( 'wpcf7-recaptcha' );
+			wp_dequeue_script( 'google-recaptcha' );
+		}
+
+		// Font Awesome lo carga el plugin Font Awesome (activo en la red). Si algún día se desactiva, el tema carga
+		// su versión de respaldo desde cdnjs, con verificación de integridad.
+		if ( ! wp_style_is( 'font-awesome-official', 'enqueued' ) && ! wp_script_is( 'font-awesome-official', 'enqueued' ) ) {
+			wp_enqueue_style( 'municipios-font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css', array(), null );
+		}
+	}, 100 );
+
+	add_filter( 'style_loader_tag', function ( $tag, $handle ) {
+		if ( $handle === 'municipios-font-awesome' ) {
+			$tag = str_replace( ' href=', ' integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" href=', $tag );
+		}
+		return $tag;
+	}, 10, 2 );
+
+// Emojis: los navegadores actuales ya los muestran; WordPress agregaba un script y estilos en cada página.
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+
+// Imágenes de la portada (imagen de portada, avisos, sitios de interés): atributos para que el navegador baje el
+// tamaño que necesita (srcset/sizes), reserve el espacio (width/height) y deje para después las que no se ven
+// al abrir la página (loading="lazy"). $primera: la imagen principal, que se pide con prioridad.
+	function municipios_img_attrs( $post_id, $sizes, $primera = false ) {
+		$id = get_post_thumbnail_id( $post_id );
+		$attrs = '';
+		if ( $id ) {
+			$meta = wp_get_attachment_metadata( $id );
+			if ( ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) {
+				$attrs .= ' width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"';
+			}
+			$srcset = wp_get_attachment_image_srcset( $id, 'full' );
+			if ( $srcset ) $attrs .= ' srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $sizes ) . '"';
+		}
+		$attrs .= $primera ? ' fetchpriority="high"' : ' loading="lazy"';
+		return $attrs . ' decoding="async"';
+	}
+
 ?>

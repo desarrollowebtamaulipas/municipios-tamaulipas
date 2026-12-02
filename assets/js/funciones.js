@@ -23,7 +23,7 @@ jQuery(document).ready(function($) {
 			header.removeClass('visible');
 		}
 	}
-	$(window).scroll(trigger_sticky_header);
+	$(window).on('scroll', trigger_sticky_header);
 	
 	//----------------------------//
 	//       Menu responsive      //
@@ -35,7 +35,7 @@ jQuery(document).ready(function($) {
 	
 	// Menu responsive
 	$(".nav-menu").children("li.menu-item-has-children").addClass("padre").append('<i class="fa-solid fa-chevron-right menu-flecha"></i>');
-	$("li.padre i.menu-flecha").click(function(event) {
+	$("li.padre i.menu-flecha").on('click', function(event) {
 		var $object = $(this);
 		$(this).toggleClass("open");
 		if (!$(this).hasClass("open")) {
@@ -68,7 +68,7 @@ jQuery(document).ready(function($) {
 		$("li.padre").children("ul.sub-menu").children("li.menu-item-has-children").append('<i class="fa-solid fa-chevron-right menu-flecha"></i>');
 		$("li.padre").children("ul.sub-menu").children("li.menu-item-has-children").addClass("hijo");
 	}
-	$("li.hijo i.menu-flecha").click(function(e) {
+	$("li.hijo i.menu-flecha").on('click', function(e) {
 		// Abre el menú
 		var hijos = $(this).parent('li.menu-item-has-children').parent('ul.sub-menu').children().length;
 		$(this).toggleClass("open");
@@ -132,7 +132,7 @@ jQuery(document).ready(function($) {
 		  
 		  $('.buscador-filtro a').each(function(i,e){
 			  var buscar = $(e).data('buscar');
-			  $(e).attr('href', "?s=" + value + "&buscar=" + buscar);
+			  $(e).attr('href', "?s=" + encodeURIComponent(value) + "&buscar=" + encodeURIComponent(buscar));
 		  });
 		  
 		  // e.keyCode = 40 Abajo
@@ -237,7 +237,7 @@ jQuery(document).ready(function($) {
 	
 	// Limitar la lista de temas de interés a 5
 	$('.lista-temas').each(function() {
-		$(this).find('li:gt(4)').remove();
+		$(this).find('li').slice(5).remove();
 	});
 	
 	// Fancybox
@@ -305,7 +305,9 @@ jQuery(document).ready(function($) {
 	$('a[href^="http"]').each(function() {
 		const enlace = $(this);
 		const href = enlace.attr('href');
-		const dominioEnlace = new URL(href).hostname;
+		// Un enlace mal escrito (por ejemplo «http//sitio») ya no detiene el resto de este archivo.
+		let dominioEnlace;
+		try { dominioEnlace = new URL(href).hostname; } catch (error) { return; }
 
 		if (dominioEnlace !== dominioActual) {
 			const target = enlace.attr('target');
@@ -342,7 +344,9 @@ jQuery(document).ready(function($) {
 		});
 	}
 	
-	// Ejecutar al cargar y al redimensionar
+	// Ejecutar al cargar y al redimensionar. Con el jQuery de WordPress (3.x) este bloque corre cuando la página
+	// ya pudo terminar de cargar, así que se llama también de inmediato.
+	actualizarFondoCTA();
 	$(window).on('load resize', actualizarFondoCTA);
 	
 	// Agrega data-fancybox a links de imagenes

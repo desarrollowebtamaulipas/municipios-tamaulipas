@@ -1,3 +1,19 @@
+= 1.0.8 =
+Fecha: 2 de diciembre de 2026
+
+* [Security] Ya no se carga jQuery 1.11.3 (2015, con fallas conocidas) desde un CDN: el tema usa el jQuery de WordPress (3.7.1), que las páginas ya cargaban para Contact Form 7 y AddToAny. Antes se descargaban los dos.
+* [Security] Bootstrap 5.3.8, Swiper 11.2.10, Fancybox 5.0.36, Sticksy 0.2.0, CounterUp 2.1.0 y Waypoints 4.0.1 van dentro del tema (assets/vendor) con versión fija. Swiper, Fancybox y Sticksy se cargaban sin versión fija: una versión nueva o alterada se habría cargado sola. Son los mismos archivos que entregaba el CDN, verificados con la firma de npm.
+* [Security] Las fuentes Encode Sans y Open Sans van dentro del tema (assets/fonts); ya no se piden a Google en cada visita.
+* [Improve] Font Awesome se cargaba dos veces (6.4.2 del tema y 7.2 del plugin Font Awesome): queda la del plugin. Si el plugin se desactiva, el tema carga la 6.4.2 con verificación de integridad.
+* [Improve] Se quitó la fuente Cinzel, que se descargaba y no se usaba.
+* [Improve] Contact Form 7 y el captcha de Cloudflare (Turnstile) sólo se cargan en las páginas con formulario.
+* [Improve] Imágenes de portada, avisos y sitios de interés: el navegador baja el tamaño que necesita (srcset), reserva su espacio y deja para después las que no se ven al abrir la página. La primera imagen de portada se pide con prioridad.
+* [Improve] Se dejó de cargar el script de emojis de WordPress.
+* [Fix] Cada página tiene su propio título (el de Yoast SEO); antes todas se llamaban igual que el sitio. La etiqueta <html> indica el idioma.
+* [Fix] El buscador del encabezado arma bien la búsqueda cuando el texto lleva «&» u otros signos.
+* [Fix] Un enlace mal escrito en el contenido ya no detiene el resto del JavaScript del tema.
+* [Fix] El fondo del CTA de la portada se pone también al abrir la página, no sólo al cambiar el tamaño de la ventana.
+
 = 1.0.7 =
 Fecha: 2 de diciembre de 2026
 

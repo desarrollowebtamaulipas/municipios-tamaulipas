@@ -29,10 +29,10 @@
 				
 				<div class="card">
 					<?php if($foto): ?>
-						<img src="<?php echo wp_get_attachment_image_url($foto, 'post-thumbnail'); ?>" class="img-regidor " alt="<?php echo esc_html($nombre); ?>">
+						<img loading="lazy" decoding="async" src="<?php echo esc_url( wp_get_attachment_image_url( $foto, 'post-thumbnail' ) ); ?>" class="img-regidor " alt="<?php echo esc_attr( $nombre ); ?>">
 					<?php else : ?>
 						<span class="img-regidor escudo">
-							<img src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'option' ) ); ?>" alt="<?php echo esc_html($puesto); ?>"> 
+							<img loading="lazy" decoding="async" src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'option' ) ); ?>" alt="<?php echo esc_attr( $puesto ); ?>"> 
 						</span>
 					<?php endif; ?>
 					<div class="card-body">

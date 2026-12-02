@@ -38,10 +38,10 @@
 			<div class="col-sm-6 col-md-6 col-lg-3 mt-3 mb-3 item-avisos">
 				
 				<?php if (!$href) { ?>
-					<img src="<?php echo esc_url( $aviso ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
+					<img src="<?php echo esc_url( $aviso ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid"<?php echo municipios_img_attrs( get_the_ID(), '(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw' ); ?>>
 				<?php } else { ?> 
 					<a href="<?php echo esc_url( $href ); ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-block" <?php if(!$fancy) {} else { echo $fancy; } ?>>
-						<img src="<?php echo esc_url( $aviso ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
+						<img src="<?php echo esc_url( $aviso ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid"<?php echo municipios_img_attrs( get_the_ID(), '(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw' ); ?>>
 					</a>
 				<?php } ?>
 				

@@ -45,11 +45,11 @@
 						$img_url = wp_get_attachment_image_url( $img_id, 'post-thumbnail' );
 					?>
 					
-						<img src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr( get_field( 'dependencia_nombre_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
+						<img loading="lazy" decoding="async" src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr( get_field( 'dependencia_nombre_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
 						
 					<?php else : ?>
 					
-						<img src="<?php bloginfo('template_directory'); ?>/assets/img/escudo-tamaulipas.svg" alt="<?php echo esc_attr( get_field( 'dependencia_puesto_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
+						<img loading="lazy" decoding="async" src="<?php echo municipios_asset( 'img/escudo-tamaulipas.svg', false ); ?>" alt="<?php echo esc_attr( get_field( 'dependencia_puesto_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
 						
 					<?php endif; ?>
 					
