@@ -1070,6 +1070,12 @@ h6 {
 #footer .informacion-logo img {
 	max-height: 40px;
 	margin-bottom: 24px;
+	/* El logo conserva su proporción (en Safari se estiraba). */
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	align-self: flex-start;
+	object-fit: contain;
 }
 
 /* Single */
@@ -1585,7 +1591,8 @@ a img.aligncenter {
 
 	#footer .informacion-logo img {
 		max-height: 40px;
-		width: fit-content;
+		width: auto;
+		max-width: 100%;
 	}
 
 	#footer .informacion-logo > div {

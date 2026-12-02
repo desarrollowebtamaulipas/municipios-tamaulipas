@@ -1,3 +1,9 @@
+= 1.0.8.1 =
+Fecha: 2 de diciembre de 2026
+
+* [Fix] El logo del pie de página conserva su proporción en celulares (en Safari se veía estirado).
+* Nota: la 1.0.8 se subió a GitHub sin assets/vendor/bootstrap-5.3.8/bootstrap.bundle.min.js (GitHub acepta 100 archivos por subida y el tema tiene 101); sin ese archivo no funcionan el menú móvil ni los submenús.
+
 = 1.0.8 =
 Fecha: 2 de diciembre de 2026
 
