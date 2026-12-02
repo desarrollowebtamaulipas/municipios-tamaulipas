@@ -131,11 +131,7 @@
 							<div class="menu-container menu-escritorio col-md-11 col-lg-11 col-xl-11">
 					
 								<?php 
-									wp_nav_menu( array(
-										'menu'				=>	'menu-principal',
-										'theme_location'	=>	'menu-principal',
-										'menu_class'		=>	'menu clean-list menu-principal'
-									) );
+									municipios_menu( 'menu-principal', 'menu clean-list menu-principal' );
 								?>
 					
 							</div>
@@ -159,11 +155,7 @@
 						<div class="menu-container menu-escritorio col-md-10 col-lg-10 col-xl-8">
 							
 							<?php 
-								wp_nav_menu( array(
-									'menu'				=>	'menu-secundario',
-									'theme_location'	=>	'menu-secundario',
-									'menu_class'		=>	'menu clean-list menu-principal'
-								) );
+								municipios_menu( 'menu-secundario', 'menu clean-list menu-principal' );
 							?>
 							
 						</div>
@@ -254,16 +246,8 @@
 										</div>
 				
 										<?php 
-											wp_nav_menu( array(
-												'menu'				=>	'menu-principal',
-												'theme_location'	=>	'menu-principal',
-												'menu_class'		=>	'menu clean-list menu-principal'
-											) );
-											wp_nav_menu( array(
-												'menu'				=>	'menu-secundario',
-												'theme_location'	=>	'menu-secundario',
-												'menu_class'		=>	'nav-menu clean-list'
-											) );
+											municipios_menu( 'menu-principal', 'nav-menu clean-list menu-principal' );
+											municipios_menu( 'menu-secundario', 'nav-menu clean-list' );
 										?>
 				
 									</div>

@@ -38,11 +38,7 @@
 				</div>
 				
 				<?php 
-					wp_nav_menu( array(
-						'menu'				=>	'menu-inferior',
-						'theme_location'	=>	'menu-inferior',
-						'menu_class'		=>	'informacion-links clean-list'
-					) );
+					municipios_menu( 'menu-inferior', 'informacion-links clean-list' );
 				?>
 			
 			</div>

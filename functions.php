@@ -239,12 +239,21 @@
 	// No olvides registrar las ubicaciones para que WordPress las reconozca
 	function registrar_mis_ubicaciones_de_menu() {
 		register_nav_menus( array(
-			'menu-principal'  => __( 'Menú Principal', 'textdomain' ),
-			'menu-secundario' => __( 'Menú Secundario', 'textdomain' ),
-			'menu-inferior'   => __( 'Menú Inferior', 'textdomain' ),
+			'menu-principal'  => 'Menú Principal (barra de color del encabezado y menú del celular)',
+			'menu-secundario' => 'Menú Secundario (barra oscura: Gobierno de Tamaulipas, Servicios en línea)',
+			'menu-inferior'   => 'Menú Inferior (pie de página, «Más información»)',
 		) );
 	}
 	add_action( 'after_setup_theme', 'registrar_mis_ubicaciones_de_menu' );
+
+// Pinta el menú asignado a una ubicación (Apariencia → Menús → Gestionar ubicaciones), sin importar cómo se llame.
+// Antes el tema buscaba el menú por nombre («menu-principal», etc.) y la ubicación no contaba. Mientras una ubicación
+// no tenga menú asignado, se sigue usando el menú con ese nombre, para que ningún sitio cambie al actualizar.
+	function municipios_menu( $ubicacion, $clase ) {
+		$args = array( 'theme_location' => $ubicacion, 'menu_class' => $clase );
+		if ( ! has_nav_menu( $ubicacion ) && wp_get_nav_menu_object( $ubicacion ) ) $args['menu'] = $ubicacion;
+		wp_nav_menu( $args );
+	}
 
 // HTML de campos que llenan los usuarios (mapa, convocatorias, CTA): se deja el HTML de una
 // entrada normal más el iframe del mapa o del PDF, y se quitan scripts y atributos de eventos.

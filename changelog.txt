@@ -1,3 +1,10 @@
+= 1.0.9 =
+Fecha: 2 de diciembre de 2026
+
+* [Fix] Menú del celular: el menú principal se pliega con flechas, igual que el secundario. Antes salían todos los submenús abiertos, con viñetas y en azul.
+* [Improve] Los menús se eligen por ubicación (Apariencia → Menús → Gestionar ubicaciones), sin importar su nombre. Antes el tema los buscaba por nombre («menu-principal», «menu-secundario», «menu-inferior»). Si una ubicación no tiene menú asignado, se usa el menú con ese nombre, como antes.
+* [Improve] Las ubicaciones dicen dónde aparece cada menú.
+
 = 1.0.8.1 =
 Fecha: 2 de diciembre de 2026
 
