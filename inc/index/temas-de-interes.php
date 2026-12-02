@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <!-- Temas de interés -->
 <section id="temas-interes" class="seccion">
 	<div class="container-lg items-temas">
@@ -25,9 +26,9 @@
 						$link = get_sub_field('link');
 					?>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><img src="<?php echo $image[0]; ?>" alt="<?php echo $link['title']; ?>" class="img-fluid"></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><h4 class="text-center"><?php echo $link['title']; ?></h4></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 			
 				</div>
 			</div>
@@ -46,9 +47,9 @@
 						$link = get_sub_field('link');
 					?>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><img src="<?php echo $image[0]; ?>" alt="<?php echo $link['title']; ?>" class="img-fluid"></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><h4 class="text-center"><?php echo $link['title']; ?></h4></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 						
 			
 				</div>
@@ -68,9 +69,9 @@
 						$link = get_sub_field('link');
 					?>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><img src="<?php echo $image[0]; ?>" alt="<?php echo $link['title']; ?>" class="img-fluid"></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><h4 class="text-center"><?php echo $link['title']; ?></h4></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 			
 				</div>
 			</div>
@@ -89,9 +90,9 @@
 						$link = get_sub_field('link');
 					?>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><img src="<?php echo $image[0]; ?>" alt="<?php echo $link['title']; ?>" class="img-fluid"></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_attr( $link['title'] ); ?>" class="img-fluid"></a>
 					
-					<a href="<?php echo $link['url']; ?>" target="<?php echo $link['target'] ? $link['target'] : '_self'; ?>"><h4 class="text-center"><?php echo $link['title']; ?></h4></a>
+					<a href="<?php echo esc_url( $link['url'] ); ?>" target="<?php echo esc_attr( $link['target'] ? $link['target'] : '_self' ); ?>"><h4 class="text-center"><?php echo esc_html( $link['title'] ); ?></h4></a>
 			
 				</div>
 			</div>

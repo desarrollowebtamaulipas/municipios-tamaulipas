@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 			
 	$argsctas = array(
@@ -40,8 +41,8 @@
                     		<div class="col-sm-12 col-md-7 col-lg-6 my-5">
 								
                         		<h2 class="titulo-cta"><?php the_title(); ?></h2>
-                    			<h3 class="subtitulo-cta"><?php echo $subtitulo; ?></h3>
-                    			<div class="content-cta"><?php echo $texto; ?></div>
+                    			<h3 class="subtitulo-cta"><?php echo esc_html( $subtitulo ); ?></h3>
+                    			<div class="content-cta"><?php echo municipios_html_seguro( $texto ); ?></div>
 								
 								<?php 
 									if ( $boton ) {

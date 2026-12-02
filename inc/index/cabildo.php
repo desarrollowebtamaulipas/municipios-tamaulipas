@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php if( have_rows('cabildo_regidor', 'option') ): ?>
 
 <!-- Directorio -->
@@ -31,7 +32,7 @@
 						<img src="<?php echo wp_get_attachment_image_url($foto, 'post-thumbnail'); ?>" class="img-regidor " alt="<?php echo esc_html($nombre); ?>">
 					<?php else : ?>
 						<span class="img-regidor escudo">
-							<img src="<?php the_field('identidad_logo_blanco', 'option'); ?>" alt="<?php echo esc_html($puesto); ?>"> 
+							<img src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'option' ) ); ?>" alt="<?php echo esc_html($puesto); ?>"> 
 						</span>
 					<?php endif; ?>
 					<div class="card-body">

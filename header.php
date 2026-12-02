@@ -19,10 +19,10 @@
 	
 	<style>
 		:root {
-			--primario: <?php the_field( 'identidad_color_primario', 'options' ); ?> !important;
-			--secundario: <?php the_field( 'identidad_color_secundario', 'options' ); ?> !important;
-			--primario-o: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
-			--primario-a: <?php the_field( 'identidad_color_primario', 'options' ); ?>1A !important;
+			--primario: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?> !important;
+			--secundario: <?php echo esc_attr( get_field( 'identidad_color_secundario', 'options' ) ); ?> !important;
+			--primario-o: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
+			--primario-a: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?>1A !important;
 			--negro: #1D1D1B !important;
 			--body: #54565B !important;
 			--font: 'Encode Sans', sans-serif;
@@ -30,25 +30,25 @@
 		}
 		.btn-primary {
 			--bs-btn-color: #fff;
-			--bs-btn-bg: <?php the_field( 'identidad_color_primario', 'options' ); ?> !important;
-			--bs-btn-border-color: <?php the_field( 'identidad_color_primario', 'options' ); ?> !important;
+			--bs-btn-bg: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?> !important;
+			--bs-btn-border-color: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?> !important;
 			--bs-btn-hover-color: #fff;
-			--bs-btn-hover-bg: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
-			--bs-btn-hover-border-color: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
+			--bs-btn-hover-bg: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
+			--bs-btn-hover-border-color: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
 			--bs-btn-focus-shadow-rgb: 49, 132, 253;
 			--bs-btn-active-color: #fff;
-			--bs-btn-active-bg: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
-			--bs-btn-active-border-color: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
+			--bs-btn-active-bg: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
+			--bs-btn-active-border-color: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
 			--bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
 			--bs-btn-disabled-color: #fff;
-			--bs-btn-disabled-bg: <?php the_field( 'identidad_color_primario', 'options' ); ?>1A !important;
-			--bs-btn-disabled-border-color: <?php the_field( 'identidad_color_primario', 'options' ); ?>1A !important;
+			--bs-btn-disabled-bg: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?>1A !important;
+			--bs-btn-disabled-border-color: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?>1A !important;
 		}
 		.alert-primary {
-			--bs-alert-color: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
-			--bs-alert-bg: <?php the_field( 'identidad_color_primario', 'options' ); ?>1A !important;
-			--bs-alert-border-color: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
-			--bs-alert-link-color: <?php the_field( 'identidad_color_primario_oscuro', 'options' ); ?> !important;
+			--bs-alert-color: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
+			--bs-alert-bg: <?php echo esc_attr( get_field( 'identidad_color_primario', 'options' ) ); ?>1A !important;
+			--bs-alert-border-color: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
+			--bs-alert-link-color: <?php echo esc_attr( get_field( 'identidad_color_primario_oscuro', 'options' ) ); ?> !important;
 		}
 	</style>
 
@@ -70,13 +70,13 @@
 						<?php } else { ?>
 							<div class="col-8 col-sm-6 col-md-6 col-lg-3 col-xl-3 logo-home d-flex align-items-center">
 						<?php } ?>
-							<a href="<?php bloginfo('url'); ?>"><img src="<?php the_field( 'identidad_logo', 'options' ); ?>" alt="<?php the_field( 'identidad_nombre', 'options' ); ?>" class="img-fluid logo"></a>
+							<a href="<?php bloginfo('url'); ?>"><img src="<?php echo esc_url( get_field( 'identidad_logo', 'options' ) ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>" class="img-fluid logo"></a>
 						</div>
 						
 						<div class="col-4 col-sm-6 col-md-6 col-lg-6 col-xl-6 logo-home d-flex align-items-center justify-content-end">
 							
 							<div class="buscador-header w-100 d-none d-sm-none d-md-none d-lg-block">
-								<form class="form-buscador form-group" method="get" action="<?php bloginfo('home'); ?>"> 
+								<form class="form-buscador form-group" method="get" action="<?php echo esc_url( home_url() ); ?>"> 
 									<input type="hidden" name="buscar" value="pages">
 									<input class="form-control input-lg" name="s" placeholder="Buscar..." autocomplete="off">
 									<div class="buscador-filtro">
@@ -107,7 +107,7 @@
 						<?php if (!$slogan) { } else { ?>
 						<div class="col-lg-3 col-xl-3 d-none d-sm-none d-md-none d-lg-block">
 							<div class="slogan-home d-flex align-items-center justify-content-end">
-								<img src="<?php echo $slogan; ?>" alt="<?php the_field( 'identidad_nombre', 'options' ); ?>" class="img-fluid logo">
+								<img src="<?php echo esc_url( $slogan ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>" class="img-fluid logo">
 							</div>
 						</div>
 						<?php } ?>
@@ -125,7 +125,7 @@
 							
 							<div class="col logo-t-search pe-0">
 								<a class="d-flex justify-content-center align-items-center h-100" href="#">
-									<img src="<?php the_field( 'identidad_logo_blanco', 'options' ); ?>" alt="<?php the_field( 'identidad_nombre', 'options' ); ?>" class="img-fluid">
+									<img src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'options' ) ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>" class="img-fluid">
 								</a>
 							</div>
 							
@@ -186,12 +186,12 @@
 							<ul class="clean-list d-flex justify-content-end align-items-center" id="redes-sociales">
 								
 								<span class="me-2 d-none d-sm-none d-md-none d-lg-none d-xl-block">Síguenos en Redes Sociales:</span>
-								<?php if (!$facebook) {} else { ?><li><a href="<?php echo $facebook; ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></li><?php } ?>
-								<?php if (!$x) {} else { ?><li><a href="<?php echo $x; ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li><?php } ?>
-								<?php if (!$youtube) {} else { ?><li><a href="<?php echo $youtube; ?>" target="_blank"><i class="fa-brands fa-youtube"></i></a></li><?php } ?>
-								<?php if (!$instagram) {} else { ?><li><a href="<?php echo $instagram; ?>" target="_blank"><i class="fa-brands fa-instagram"></i></a></li><?php } ?>
-								<?php if (!$linkedin) {} else { ?><li><a href="<?php echo $linkedin; ?>" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li><?php } ?>        
-								<?php if (!$tiktok) {} else { ?><li><a href="<?php echo $tiktok; ?>" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><?php } ?>
+								<?php if (!$facebook) {} else { ?><li><a href="<?php echo esc_url( $facebook ); ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></li><?php } ?>
+								<?php if (!$x) {} else { ?><li><a href="<?php echo esc_url( $x ); ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li><?php } ?>
+								<?php if (!$youtube) {} else { ?><li><a href="<?php echo esc_url( $youtube ); ?>" target="_blank"><i class="fa-brands fa-youtube"></i></a></li><?php } ?>
+								<?php if (!$instagram) {} else { ?><li><a href="<?php echo esc_url( $instagram ); ?>" target="_blank"><i class="fa-brands fa-instagram"></i></a></li><?php } ?>
+								<?php if (!$linkedin) {} else { ?><li><a href="<?php echo esc_url( $linkedin ); ?>" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li><?php } ?>        
+								<?php if (!$tiktok) {} else { ?><li><a href="<?php echo esc_url( $tiktok ); ?>" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><?php } ?>
 								
 							</ul>
 						
@@ -233,7 +233,7 @@
 							<div class="offcanvas-header">
 								
 								<a href="/" class="d-block relative">
-									<img class="logo" src="<?php the_field( 'identidad_logo_blanco', 'options' ); ?>" alt="<?php the_field( 'identidad_nombre', 'options' ); ?>">
+									<img class="logo" src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'options' ) ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>">
 								</a>
 								
 								<img src="" alt="" class="">
@@ -280,12 +280,12 @@
 									<span class="d-inline-block d-flex justify-content-center siguenos">Síguenos en Redes Sociales:</span>
 									<ul class="clean-list d-flex justify-content-center align-items-center" id="redes-sociales">
 										
-										<?php if (!$facebook) {} else { ?><li><a href="<?php echo $facebook; ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></li><?php } ?>
-										<?php if (!$x) {} else { ?><li><a href="<?php echo $x; ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li><?php } ?>
-										<?php if (!$youtube) {} else { ?><li><a href="<?php echo $youtube; ?>" target="_blank"><i class="fa-brands fa-youtube"></i></a></li><?php } ?>
-										<?php if (!$instagram) {} else { ?><li><a href="<?php echo $instagram; ?>" target="_blank"><i class="fa-brands fa-instagram"></i></a></li><?php } ?>
-										<?php if (!$linkedin) {} else { ?><li><a href="<?php echo $linkedin; ?>" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li><?php } ?>        
-										<?php if (!$tiktok) {} else { ?><li><a href="<?php echo $tiktok; ?>" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><?php } ?>
+										<?php if (!$facebook) {} else { ?><li><a href="<?php echo esc_url( $facebook ); ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></li><?php } ?>
+										<?php if (!$x) {} else { ?><li><a href="<?php echo esc_url( $x ); ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li><?php } ?>
+										<?php if (!$youtube) {} else { ?><li><a href="<?php echo esc_url( $youtube ); ?>" target="_blank"><i class="fa-brands fa-youtube"></i></a></li><?php } ?>
+										<?php if (!$instagram) {} else { ?><li><a href="<?php echo esc_url( $instagram ); ?>" target="_blank"><i class="fa-brands fa-instagram"></i></a></li><?php } ?>
+										<?php if (!$linkedin) {} else { ?><li><a href="<?php echo esc_url( $linkedin ); ?>" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li><?php } ?>        
+										<?php if (!$tiktok) {} else { ?><li><a href="<?php echo esc_url( $tiktok ); ?>" target="_blank"><i class="fa-brands fa-tiktok"></i></a></li><?php } ?>
 										
 									</ul>
 									

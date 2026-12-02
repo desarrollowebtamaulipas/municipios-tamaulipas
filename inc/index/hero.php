@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <!-- Hero -->
 <section class="splash-home seccion">
 	<div class="container-lg">
@@ -25,13 +26,13 @@
 						if (!$href) { ?>
 						
 							<div class="col-12">
-								<img src="<?php echo $hero; ?>" alt="<?php the_title(); ?>" class="img-fluid image-splash">
+								<img src="<?php echo esc_url( $hero ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid image-splash">
 							</div>
 						
 						<?php } else { ?>
 						
-							<a href="<?php echo $href; ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-flex align-items-center justify-content-center col-lg-12" <?php if(!$fancy) {} else { echo $fancy; } ?>>
-								<img src="<?php echo $hero; ?>" alt="<?php the_title(); ?>" class="img-fluid image-splash">
+							<a href="<?php echo esc_url( $href ); ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-flex align-items-center justify-content-center col-lg-12" <?php if(!$fancy) {} else { echo $fancy; } ?>>
+								<img src="<?php echo esc_url( $hero ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid image-splash">
 							</a>	
 							
 						<?php } } } else { ?>
@@ -49,12 +50,12 @@
 										
 										<?php if (!$href) { ?>
 																
-											<img src="<?php echo $hero; ?>" alt="<?php the_title(); ?>" class="img-fluid image-splash">
+											<img src="<?php echo esc_url( $hero ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid image-splash">
 										
 										<?php } else { ?>
 										
-										<a href="<?php echo $href; ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-flex align-items-center justify-content-center col-lg-12" <?php if(!$fancy) {} else { echo $fancy; } ?>>
-											<img src="<?php echo $hero; ?>" alt="<?php the_title(); ?>" class="img-fluid image-splash">
+										<a href="<?php echo esc_url( $href ); ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-flex align-items-center justify-content-center col-lg-12" <?php if(!$fancy) {} else { echo $fancy; } ?>>
+											<img src="<?php echo esc_url( $hero ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid image-splash">
 										</a>
 										
 										<?php } ?>

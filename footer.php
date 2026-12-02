@@ -15,7 +15,7 @@
 				<div class="row">
 					<div class="col informacion-logo d-flex">
 			
-						<img class="logo" src="<?php the_field( 'identidad_logo_blanco', 'options' ); ?>" alt="<?php the_field( 'identidad_nombre', 'options' ); ?>">
+						<img class="logo" src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'options' ) ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>">
 						
 						<div class="px-5">
 							<p>
@@ -68,12 +68,12 @@
 							
 				<ul class="clean-list informacion-links">
 				
-					<?php if (!$facebook) {} else { ?><li><a href="<?php echo $facebook; ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i> Facebook</a></li><?php } ?>
-					<?php if (!$x) {} else { ?><li><a href="<?php echo $x; ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i> X</a></li><?php } ?>
-					<?php if (!$youtube) {} else { ?><li><a href="<?php echo $youtube; ?>" target="_blank"><i class="fa-brands fa-youtube"></i> Youtube</a></li><?php } ?>
-					<?php if (!$instagram) {} else { ?><li><a href="<?php echo $instagram; ?>" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li><?php } ?>
-					<?php if (!$linkedin) {} else { ?><li><a href="<?php echo $linkedin; ?>" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li><?php } ?>
-					<?php if (!$tiktok) {} else { ?><li><a href="<?php echo $tiktok; ?>" target="_blank"><i class="fa-brands fa-tiktok"></i> Tiktok</a></li><?php } ?>
+					<?php if (!$facebook) {} else { ?><li><a href="<?php echo esc_url( $facebook ); ?>" target="_blank"><i class="fa-brands fa-square-facebook"></i> Facebook</a></li><?php } ?>
+					<?php if (!$x) {} else { ?><li><a href="<?php echo esc_url( $x ); ?>" target="_blank"><i class="fa-brands fa-x-twitter"></i> X</a></li><?php } ?>
+					<?php if (!$youtube) {} else { ?><li><a href="<?php echo esc_url( $youtube ); ?>" target="_blank"><i class="fa-brands fa-youtube"></i> Youtube</a></li><?php } ?>
+					<?php if (!$instagram) {} else { ?><li><a href="<?php echo esc_url( $instagram ); ?>" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li><?php } ?>
+					<?php if (!$linkedin) {} else { ?><li><a href="<?php echo esc_url( $linkedin ); ?>" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li><?php } ?>
+					<?php if (!$tiktok) {} else { ?><li><a href="<?php echo esc_url( $tiktok ); ?>" target="_blank"><i class="fa-brands fa-tiktok"></i> Tiktok</a></li><?php } ?>
 				
 				</ul>
 			
@@ -92,7 +92,7 @@
 			<div class="row d-flex justify-content-center">
 				<div class="col-lg-7 text-center mt-2 mb-2 contenido-text">
 					Todos los derechos reservados © <?php echo date('Y'); ?> | Gobierno del Estado de Tamaulipas 2022 - 2028 <br>
-					<?php the_field('copyright_links', 'options', false); ?>
+					<?php echo wp_kses_post( (string) get_field( 'copyright_links', 'options', false ) ); ?>
 				</div>
 			</div>
 		

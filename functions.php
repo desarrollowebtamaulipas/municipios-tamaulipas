@@ -135,7 +135,7 @@
 				
 				// Agregar la imagen a la salida de la galería Swiper
 				$gallery_output .= '<div class="swiper-slide">';
-				$gallery_output .= '<a href="'. $image_full .'" data-fancybox="galeria"><img class="img-galeria" src="' . $image_url . '" alt="' . $image_title . '"></a>';
+				$gallery_output .= '<a href="'. esc_url( $image_full ) .'" data-fancybox="galeria"><img class="img-galeria" src="' . esc_url( $image_url ) . '" alt="' . esc_attr( $image_title ) . '"></a>';
 				$gallery_output .= '</div>';
 			}
 			
@@ -245,5 +245,16 @@
 		) );
 	}
 	add_action( 'after_setup_theme', 'registrar_mis_ubicaciones_de_menu' );
+
+// HTML de campos que llenan los usuarios (mapa, convocatorias, CTA): se deja el HTML de una
+// entrada normal más el iframe del mapa o del PDF, y se quitan scripts y atributos de eventos.
+	function municipios_html_seguro( $html ) {
+		$permitido = wp_kses_allowed_html( 'post' );
+		$permitido['iframe'] = array(
+			'src' => true, 'width' => true, 'height' => true, 'style' => true, 'title' => true, 'class' => true,
+			'loading' => true, 'allowfullscreen' => true, 'referrerpolicy' => true, 'frameborder' => true, 'allow' => true,
+		);
+		return wp_kses( (string) $html, $permitido );
+	}
 
 ?>

@@ -1,3 +1,12 @@
+= 1.0.7 =
+Fecha: 2 de diciembre de 2026
+
+* [Security] El buscador mostraba el texto buscado tal cual en «Resultado de búsqueda para…»; con un enlace preparado se podía ejecutar código en el navegador de quien lo abriera. Ahora se muestra como texto.
+* [Security] Se escapan los datos de Configuraciones, Identidad, Temas de interés, redes sociales, portada, avisos, sitios de interés, CTA, convocatorias y galería (enlaces, imágenes y textos alternativos).
+* [Security] Mapa de contacto, información de convocatorias y texto del CTA: se permite el HTML normal y los iframes (mapa o PDF), sin scripts.
+* [Security] Los archivos de inc/ ya no se pueden abrir directamente desde el navegador.
+* [Fix] El buscador del encabezado muestra lo que se escribe como texto.
+
 = 1.0.6.1 =
 Fecha: 7 de mayo de 2026
 

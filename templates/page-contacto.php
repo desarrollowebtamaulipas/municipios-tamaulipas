@@ -41,7 +41,7 @@
 					</blockquote>
 					
 					<div class="google_map mb-5">
-						<?php echo get_field('contacto_mapa', 'options'); ?>
+						<?php echo municipios_html_seguro( get_field( 'contacto_mapa', 'options' ) ); ?>
 					</div>
 				
 					<?php the_content(); ?>

@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <!-- Dependencia -->
 <section id="informacion-dependencia" class="seccion">
 	<div class="container-lg">
@@ -23,7 +24,7 @@
 									
 						<div class="row mt-4">
 							<div class="col-lg-3">
-								<a class="btn btn-md w-100 text-white bg-primario fw-light" href="<?php echo the_field('dependencia_leer_mas', 'options'); ?>"> Leer más </a>
+								<a class="btn btn-md w-100 text-white bg-primario fw-light" href="<?php echo esc_url( get_field( 'dependencia_leer_mas', 'options' ) ); ?>"> Leer más </a>
 							</div>
 						</div>
 					
@@ -44,11 +45,11 @@
 						$img_url = wp_get_attachment_image_url( $img_id, 'post-thumbnail' );
 					?>
 					
-						<img src="<?php echo esc_url($img_url); ?>" alt="<?php the_field('dependencia_nombre_titular', 'option') ?>" class="img-titular img-fluid center-block">
+						<img src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr( get_field( 'dependencia_nombre_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
 						
 					<?php else : ?>
 					
-						<img src="<?php bloginfo('template_directory'); ?>/assets/img/escudo-tamaulipas.svg" alt="<?php the_field('dependencia_puesto_titular', 'option') ?>" class="img-titular img-fluid center-block">
+						<img src="<?php bloginfo('template_directory'); ?>/assets/img/escudo-tamaulipas.svg" alt="<?php echo esc_attr( get_field( 'dependencia_puesto_titular', 'option' ) ); ?>" class="img-titular img-fluid center-block">
 						
 					<?php endif; ?>
 					
@@ -58,7 +59,7 @@
 					
 					<?php if ( get_field('dependencia_semblanza', 'option') ) : ?>
 					
-						<a class="btn btn-md w-100 color-primario fw-light border border-primario hover-primario" href="<?php echo the_field('dependencia_semblanza', 'options'); ?>"> Semblanza </a>
+						<a class="btn btn-md w-100 color-primario fw-light border border-primario hover-primario" href="<?php echo esc_url( get_field( 'dependencia_semblanza', 'options' ) ); ?>"> Semblanza </a>
 						
 					<?php endif; ?>
 					

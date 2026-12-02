@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php
 			
 	$argssitios = array(
@@ -39,10 +40,10 @@
 				<div class="swiper-slide">
 					
 					<?php if (!$href) { ?>
-						<img src="<?php echo $sitio; ?>" alt="<?php the_title(); ?>" class="img-fluid">
+						<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
 					<?php } else { ?> 
-						<a href="<?php echo $href; ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-block" <?php if(!$fancy) {} else { echo $fancy; } ?>>
-							<img src="<?php echo $sitio; ?>" alt="<?php the_title(); ?>" class="img-fluid">
+						<a href="<?php echo esc_url( $href ); ?>" <?php if (!$target) {} else { echo $target; } ?> class="d-block" <?php if(!$fancy) {} else { echo $fancy; } ?>>
+							<img src="<?php echo esc_url( $sitio ); ?>" alt="<?php the_title_attribute(); ?>" class="img-fluid">
 						</a>
 					<?php } ?>
 				

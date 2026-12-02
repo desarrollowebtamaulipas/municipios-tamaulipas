@@ -128,7 +128,7 @@ jQuery(document).ready(function($) {
 		  else
 			  $(this).removeClass("buscando");
 			  
-		  $('.buscador-filtro span').html(value);
+		  $('.buscador-filtro span').text(value);
 		  
 		  $('.buscador-filtro a').each(function(i,e){
 			  var buscar = $(e).data('buscar');

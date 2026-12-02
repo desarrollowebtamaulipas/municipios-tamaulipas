@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php 
 
 	$dato_1 = 	get_field( 'datos_1_dato' , 'option' );
