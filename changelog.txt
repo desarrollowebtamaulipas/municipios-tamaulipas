@@ -1,3 +1,11 @@
+= 1.0.12 =
+Fecha: 3 de diciembre de 2026
+
+* [Security] Cabeceras de seguridad en las páginas públicas: X-Content-Type-Options, X-Frame-Options, Referrer-Policy y Permissions-Policy.
+* [Security] Los nombres de usuario ya no se publican para quien no ha iniciado sesión: lista de usuarios de la API, páginas de autor (/author/ y ?author=) y autores en los mapas del sitio.
+* [Security] Las notas ya no muestran el nombre real de quien las capturó (datos de Yoast para Google, «Escrito por» y la ficha oEmbed).
+* [Improve] Google Analytics (Site Kit) se carga después de que la página terminó de abrir; no se pierden visitas.
+
 = 1.0.11 =
 Fecha: 3 de diciembre de 2026
 

@@ -333,6 +333,76 @@
 		echo '</div>';
 	}
 
+// ── Seguridad (1.0.12) ───────────────────────────────────────────────────────
+
+// Cabeceras de seguridad en las páginas públicas (el escritorio ya tiene las suyas):
+// - nosniff: el navegador no interpreta un archivo como otro tipo (por ejemplo, una imagen como script);
+// - SAMEORIGIN: otros sitios no pueden mostrar éste dentro de un marco para engañar a quien lo visita;
+// - Referrer-Policy: a otros sitios sólo se les dice de qué dominio viene la visita, no la dirección completa;
+// - Permissions-Policy: la página no puede pedir cámara, micrófono, ubicación, pagos ni USB (no los usa).
+	add_filter( 'wp_headers', function ( $cabeceras ) {
+		$cabeceras['X-Content-Type-Options'] = 'nosniff';
+		$cabeceras['X-Frame-Options']        = 'SAMEORIGIN';
+		$cabeceras['Referrer-Policy']        = 'strict-origin-when-cross-origin';
+		$cabeceras['Permissions-Policy']     = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
+		return $cabeceras;
+	} );
+
+// Nombres de usuario: no se publican para quien no ha iniciado sesión. Con el usuario, adivinar una contraseña es
+// la mitad del trabajo.
+// - La lista de usuarios de la API (/wp-json/wp/v2/users) sólo responde con sesión iniciada.
+	add_filter( 'rest_endpoints', function ( $rutas ) {
+		if ( ! is_user_logged_in() ) {
+			foreach ( array_keys( $rutas ) as $ruta ) {
+				if ( strpos( $ruta, '/wp/v2/users' ) === 0 ) unset( $rutas[ $ruta ] );
+			}
+		}
+		return $rutas;
+	} );
+// - Las páginas de autor (/author/usuario/ y ?author=1) dan «Página no encontrada».
+	add_filter( 'redirect_canonical', function ( $destino ) {
+		return ( isset( $_GET['author'] ) && ! is_user_logged_in() ) ? false : $destino;
+	} );
+	add_action( 'template_redirect', function () {
+		if ( is_author() && ! is_user_logged_in() ) {
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+		}
+	}, 1 );
+// - Los mapas del sitio no listan autores (el de WordPress y el de Yoast).
+	add_filter( 'wp_sitemaps_add_provider', function ( $proveedor, $nombre ) {
+		return $nombre === 'users' ? false : $proveedor;
+	}, 10, 2 );
+	add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+// - Las notas ya no publican el nombre de quien las capturó: ni en los datos para Google (Yoast), ni en «Escrito
+//   por» al compartir en Slack/Teams, ni en la ficha que usan otros sitios para incrustarlas (oEmbed).
+	add_filter( 'wpseo_schema_needs_author', '__return_false' );
+	add_filter( 'wpseo_schema_article', function ( $datos ) {
+		unset( $datos['author'] );
+		return $datos;
+	} );
+	add_filter( 'wpseo_enhanced_slack_data', function ( $datos ) {
+		unset( $datos[ __( 'Written by', 'wordpress-seo' ) ] );
+		return $datos;
+	} );
+	add_filter( 'oembed_response_data', function ( $datos ) {
+		unset( $datos['author_name'], $datos['author_url'] );
+		return $datos;
+	} );
+
+// Google Analytics (Site Kit): su script pesa unos 180 KB y se descargaba al mismo tiempo que la página. Ahora se
+// pide 1.5 segundos después de que la página terminó de cargar. No se pierden datos: Site Kit deja anotada la visita
+// en una fila (dataLayer) y el script la envía en cuanto llega.
+	add_filter( 'script_loader_tag', function ( $etiqueta, $handle, $src ) {
+		if ( $handle !== 'google_gtagjs' || ! $src ) return $etiqueta;
+		$cargador = '<script id="google_gtagjs-js">(function(){var c=function(){var s=document.createElement("script");s.async=true;s.src='
+			. wp_json_encode( $src ) . ';document.head.appendChild(s);};var l=function(){setTimeout(c,1500);};'
+			. 'if(document.readyState==="complete"){l();}else{window.addEventListener("load",l);}})();</script>';
+		return preg_replace( '#<script[^>]*\bid=[\'"]google_gtagjs-js[\'"][^>]*></script>#', $cargador, $etiqueta, 1 );
+	}, 30, 3 );
+
 // Emojis: los navegadores actuales ya los muestran; WordPress agregaba un script y estilos en cada página.
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
