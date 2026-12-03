@@ -308,6 +308,31 @@
 		return $tag;
 	}, 10, 2 );
 
+// Botones de «Compartir» (1.0.11). Antes los ponía el plugin AddToAny, que cargaba un script de static.addtoany.com
+// en cada página y tomaba los iconos de tamaulipas.gob.mx. Ahora son enlaces directos a cada red, con los mismos
+// iconos guardados en el tema (assets/img/icons) y sin ningún script externo. Messenger sólo se ofrece en celulares,
+// porque en computadora Facebook pide una aplicación registrada para compartir por Messenger.
+	function municipios_compartir() {
+		$url   = rawurlencode( get_permalink() );
+		$texto = rawurlencode( html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' ) );
+		$redes = array(
+			'facebook'           => array( 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $url ),
+			'whatsapp'           => array( 'WhatsApp', 'https://api.whatsapp.com/send?text=' . $texto . '%20' . $url ),
+			'x'                  => array( 'X', 'https://x.com/intent/tweet?url=' . $url . '&text=' . $texto ),
+			'linkedin'           => array( 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url ),
+			'facebook_messenger' => array( 'Messenger', 'fb-messenger://share/?link=' . $url ),
+			'telegram'           => array( 'Telegram', 'https://t.me/share/url?url=' . $url . '&text=' . $texto ),
+		);
+		echo '<div class="compartir-redes">';
+		foreach ( $redes as $red => $datos ) {
+			$clase = 'compartir-' . $red . ( $red === 'facebook_messenger' ? ' d-lg-none' : '' );
+			$href  = esc_url( $datos[1], array( 'https', 'fb-messenger' ) );
+			echo '<a class="' . esc_attr( $clase ) . '" href="' . $href . '" title="' . esc_attr( $datos[0] ) . '" target="_blank" rel="nofollow noopener noreferrer">'
+				. '<img src="' . municipios_asset( 'img/icons/' . $red . '.svg', false ) . '" width="20" height="20" alt="' . esc_attr( $datos[0] ) . '"></a>';
+		}
+		echo '</div>';
+	}
+
 // Emojis: los navegadores actuales ya los muestran; WordPress agregaba un script y estilos en cada página.
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );

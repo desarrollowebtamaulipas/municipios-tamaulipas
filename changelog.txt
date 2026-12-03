@@ -1,3 +1,10 @@
+= 1.0.11 =
+Fecha: 3 de diciembre de 2026
+
+* [Security] Botones de «Compartir» propios, sin el plugin AddToAny: ya no se carga el script de static.addtoany.com en cada página ni los iconos desde tamaulipas.gob.mx. Son enlaces directos a Facebook, WhatsApp, X, LinkedIn, Messenger y Telegram, con los mismos iconos (assets/img/icons) y el mismo aspecto.
+* [Improve] Messenger sólo aparece en celulares (en computadora Facebook pide una aplicación registrada).
+* Nota: después de actualizar el tema se puede desactivar AddToAny en la red; ningún otro sitio lo usa.
+
 = 1.0.10 =
 Fecha: 2 de diciembre de 2026
 

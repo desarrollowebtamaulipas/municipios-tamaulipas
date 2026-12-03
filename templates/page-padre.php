@@ -21,10 +21,10 @@
 					<div class="borde-hr"><hr></div>
 				</div>
 				
-				<?php if ( shortcode_exists('addtoany') ) : ?>
+				<?php if ( function_exists( 'municipios_compartir' ) ) : ?>
 				
 					<div id="compartir-nota" class="d-flex d-inline">
-						<?php echo '<div class=compartir>Compartir</div>'; echo do_shortcode('[addtoany]'); ?>
+						<?php echo '<div class=compartir>Compartir</div>'; municipios_compartir(); ?>
 					</div>
 					
 				<?php endif; ?>
