@@ -100,7 +100,7 @@
 <!--/footer-->
 	
 <?php // jQuery es el de WordPress (se carga en el <head>, ver functions.php). Las librerías van dentro del tema con versión fija. ?>
-<script src="<?php echo municipios_asset( 'vendor/bootstrap-5.3.8/bootstrap.bundle.min.js' ); ?>"></script>
+<script src="<?php echo municipios_asset( 'vendor/bootstrap-5.3.9/bootstrap.bundle.min.js' ); ?>"></script>
 <script src="<?php echo municipios_asset( 'vendor/counterup-2.1.0/jquery.counterup.min.js' ); ?>"></script>
 <script src="<?php echo municipios_asset( 'vendor/waypoints-4.0.1/jquery.waypoints.min.js' ); ?>"></script>
 <script src="<?php echo municipios_asset( 'vendor/swiper-11.2.10/swiper-bundle.min.js' ); ?>"></script>

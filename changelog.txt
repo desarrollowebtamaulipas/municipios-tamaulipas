@@ -1,3 +1,9 @@
+= 1.0.10 =
+Fecha: 2 de diciembre de 2026
+
+* [Security] Bootstrap 5.3.9 (antes 5.3.8): correcciones menores; los tooltips y popovers ya no interpretan HTML en sus atributos. Verificado con la firma de npm.
+* [Improve] Se quitó una imagen vacía (<img src="">) del encabezado del menú del celular.
+
 = 1.0.9 =
 Fecha: 2 de diciembre de 2026
 

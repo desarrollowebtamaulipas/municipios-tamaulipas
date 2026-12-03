@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="facebook-domain-verification" content="t2ugbtw2pbl8y0nt6gnkcmhxywzli9" />
 	<?php // Librerías y fuentes dentro del tema, con versión fija (assets/vendor y assets/fonts). Font Awesome lo carga el plugin Font Awesome. ?>
-	<link rel="stylesheet" href="<?php echo municipios_asset( 'vendor/bootstrap-5.3.8/bootstrap.min.css' ); ?>">
+	<link rel="stylesheet" href="<?php echo municipios_asset( 'vendor/bootstrap-5.3.9/bootstrap.min.css' ); ?>">
 	<link rel="preload" href="<?php echo municipios_asset( 'fonts/encode-sans-latin.woff2', false ); ?>" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="<?php echo municipios_asset( 'fonts/open-sans-latin.woff2', false ); ?>" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="<?php echo municipios_asset( 'fonts/fuentes.css' ); ?>">
@@ -226,8 +226,6 @@
 								<a href="/" class="d-block relative">
 									<img class="logo" src="<?php echo esc_url( get_field( 'identidad_logo_blanco', 'options' ) ); ?>" alt="<?php echo esc_attr( get_field( 'identidad_nombre', 'options' ) ); ?>">
 								</a>
-								
-								<img src="" alt="" class="">
 								
 								<button type="button" class="btn-close btn-close-white btn-lg" data-bs-dismiss="offcanvas" aria-label="Close" id="close-nav"></button>
 								
